@@ -1,14 +1,14 @@
 [
   {
     "place": "Sources/Amazon Login/Amazon.Login.swift init call",
-    "digest": "58d2cc3b115a8b79",
+    "digest": "65f6fe7eabba537e",
     "claim": "safe",
     "reason": "metadata traps for no region: service is written out for the three cases, an https address with a host, and the test `each region has its own address` makes a login in every one.",
     "writer": 10692
   },
   {
     "place": "Sources/Amazon Login/Amazon.Login.swift metadata precondition",
-    "digest": "1bc8631d0129410e-27813dfa21950bba",
+    "digest": "5bcda0fa5ee478f8-440c5d9760b3260b",
     "claim": "safe",
     "reason": "It is not reached: Issuer refuses an address without https or with a query, and Endpoint one without https or a host. service is written out for the three cases and is neither.",
     "writer": 10692
