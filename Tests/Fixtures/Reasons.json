@@ -1,12 +1,5 @@
 [
   {
-    "place": "Sources/Amazon Login/Amazon.Login.swift init call",
-    "digest": "65f6fe7eabba537e",
-    "claim": "safe",
-    "reason": "metadata traps for no region: service is written out for the three cases, an https address with a host, and the test `each region has its own address` makes a login in every one.",
-    "writer": 10692
-  },
-  {
     "place": "Sources/Amazon Login/Amazon.Login.swift metadata precondition",
     "digest": "5bcda0fa5ee478f8-440c5d9760b3260b",
     "claim": "safe",
