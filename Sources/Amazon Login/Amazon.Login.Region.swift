@@ -11,13 +11,11 @@ extension Amazon.Login {
 }
 
 extension Amazon.Login.Region {
-    public var origin: IETF.RFC.`3986`.URI {
+    public var service: IETF.RFC.`3986`.URI {
         switch self {
-        case .america: IETF.RFC.`3986`.URI(unchecked: "https://api.amazon.com")
-        case .europe: IETF.RFC.`3986`.URI(unchecked: "https://api.amazon.co.uk")
-        case .east: IETF.RFC.`3986`.URI(unchecked: "https://api.amazon.co.jp")
+        case .america: IETF.RFC.`3986`.URI(unchecked: "https://api.amazon.com/auth/o2/token")
+        case .europe: IETF.RFC.`3986`.URI(unchecked: "https://api.amazon.co.uk/auth/o2/token")
+        case .east: IETF.RFC.`3986`.URI(unchecked: "https://api.amazon.co.jp/auth/o2/token")
         }
     }
-
-    public var service: IETF.RFC.`3986`.URI { IETF.RFC.`3986`.URI(unchecked: origin.value + "/auth/o2/token") }
 }

@@ -31,7 +31,7 @@ extension Amazon {
 extension Amazon.Login.Region {
     fileprivate var metadata: OAuth.Server.Metadata {
         do {
-            return OAuth.Server.Metadata(issuer: try IETF.RFC.`9207`.Issuer(origin), token: try OAuth.Endpoint(service))
+            return OAuth.Server.Metadata(issuer: try IETF.RFC.`9207`.Issuer(service), token: try OAuth.Endpoint(service))
         } catch {
             preconditionFailure("the address of a region is an https address with a host")
         }
