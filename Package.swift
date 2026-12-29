@@ -13,10 +13,15 @@ let package = Package(
     ],
     products: [
         .library(name: "Amazon Login", targets: ["Amazon Login"]),
+        .library(name: "Amazon Login HTTP Client", targets: ["Amazon Login HTTP Client"]),
         .library(name: "Amazon Login Test Support", targets: ["Amazon Login Test Support"]),
+    ],
+    traits: [
+        .trait(name: "HTTPClient", description: "Amazon Login HTTP Client: the calls of the Selling Partner API signed in with Login with Amazon, over http-client")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/amazon-publications", branch: "main"),
+        .package(url: "https://github.com/rule-codes/amazon-signature", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
@@ -47,6 +52,21 @@ let package = Package(
             ]
         ),
         .target(
+            name: "Amazon Login HTTP Client",
+            dependencies: [
+                .target(name: "Amazon Login"),
+                .product(name: "Amazon Signature", package: "amazon-signature", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "OAuth", package: "oauth", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["HTTPClient"])),
+            ]
+        ),
+        .target(
             name: "Amazon Login Test Support",
             dependencies: [
                 .target(name: "Amazon Login"),
@@ -68,6 +88,22 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "OAuth", package: "oauth"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+                .product(name: "Time", package: "time"),
+            ]
+        ),
+        .testTarget(
+            name: "Amazon Login HTTP Client Tests",
+            dependencies: [
+                .target(name: "Amazon Login"),
+                .target(name: "Amazon Login HTTP Client"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Clock Concurrency", package: "clock"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Client", package: "http-client"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 6749", package: "ietf-rfc-6749"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "OAuth", package: "oauth"),
                 .product(name: "Time", package: "time"),
             ]
         ),
