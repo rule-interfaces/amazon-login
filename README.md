@@ -14,6 +14,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Amazon Login", package: "amazon-login")`
 - `.product(name: "Amazon Login HTTP Client", package: "amazon-login")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Amazon Login Test Support", package: "amazon-login")`
+- `.product(name: "Amazon Login Selling Partner Failure", package: "amazon-login")`, which needs `traits: ["SellingPartner"]` on the `.package` line
 
 Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
 
@@ -34,10 +35,12 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `Amazon Login` (library)
 - `Amazon Login HTTP Client` (library)
 - `Amazon Login Test Support` (library)
+- `Amazon Login Selling Partner Failure` (library)
 
 ## Traits
 
 - `HTTPClient`
+- `SellingPartner`
 
 ## Platforms
 
@@ -54,3 +57,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `Amazon.Login` (struct)
 - `Amazon.Login.Grant` (enum)
 - `Amazon.Login.Region` (enum)
+
+### Amazon_Login_Selling_Partner_Failure
+
+- `Amazon.SellingPartner` (enum)
+- `Amazon.SellingPartner.Failure` (enum)
+- `Amazon.SellingPartner.Failure.Reason` (struct)
+- `Amazon.SellingPartner.Failure.Refusal` (struct)
