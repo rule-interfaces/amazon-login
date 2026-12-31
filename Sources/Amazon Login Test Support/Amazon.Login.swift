@@ -1,6 +1,5 @@
 public import Amazon_Login
-import Byte_Test_Support
-import IETF_RFC_9110
+import OAuth_Test_Support
 
 extension Amazon.Login {
     public static func invented(in region: Region = .europe, over client: HTTP.Client, wall: Clock.Wall) throws(IETF.RFC.`6749`.Error) -> Self {
@@ -18,8 +17,7 @@ extension Amazon.Login {
         granting response: IETF.RFC.`6749`.Token.Response,
         wall: Clock.Wall
     ) throws(IETF.RFC.`6749`.Error) -> Self {
-        let content = response.encoded().map(Byte.init(bitPattern:))
-        return try invented(in: region, over: .answered { _ in IETF.RFC.`9110`.Message.Response(status: .ok, content: content) }, wall: wall)
+        try invented(in: region, over: .granting(response), wall: wall)
     }
 
     public static func invented(
@@ -27,7 +25,6 @@ extension Amazon.Login {
         refusing error: IETF.RFC.`6749`.Token.Error,
         wall: Clock.Wall
     ) throws(IETF.RFC.`6749`.Error) -> Self {
-        let content = error.encoded().map(Byte.init(bitPattern:))
-        return try invented(in: region, over: .answered { _ in IETF.RFC.`9110`.Message.Response(status: error.status(), content: content) }, wall: wall)
+        try invented(in: region, over: .refusing(error), wall: wall)
     }
 }

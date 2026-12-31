@@ -76,8 +76,7 @@ let package = Package(
             name: "Amazon Login Test Support",
             dependencies: [
                 .target(name: "Amazon Login"),
-                .product(name: "Byte Test Support", package: "byte"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "OAuth Test Support", package: "oauth"),
             ]
         ),
         .target(
