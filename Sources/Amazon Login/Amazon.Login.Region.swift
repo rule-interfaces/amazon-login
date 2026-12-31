@@ -18,4 +18,12 @@ extension Amazon.Login.Region {
         case .east: IETF.RFC.`3986`.URI(unchecked: "https://api.amazon.co.jp/auth/o2/token")
         }
     }
+
+    public var advertising: IETF.RFC.`3986`.URI {
+        switch self {
+        case .america: IETF.RFC.`3986`.URI(unchecked: "https://advertising-api.amazon.com")
+        case .europe: IETF.RFC.`3986`.URI(unchecked: "https://advertising-api-eu.amazon.com")
+        case .east: IETF.RFC.`3986`.URI(unchecked: "https://advertising-api-fe.amazon.com")
+        }
+    }
 }

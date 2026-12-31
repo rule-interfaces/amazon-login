@@ -18,6 +18,8 @@
             let store = OAuth.Store.Memory()
 
             Self.record("Amazon.Login.Region.service", expected: 3) { Benchmark.consume(Amazon.Login.Region.europe.service) }
+            // CEILING: the address, which is read from its text.
+            Self.record("Amazon.Login.Region.advertising", expected: 2) { Benchmark.consume(Amazon.Login.Region.europe.advertising) }
             Self.record("Amazon.Login.init(in:as:secret:over:wall:)", expected: 6) {
                 Benchmark.consume(Amazon.Login(in: .europe, as: identifier, secret: secret, over: network, wall: wall))
             }
