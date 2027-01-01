@@ -36,17 +36,17 @@
         public func serialize(_ output: Amazon.SellingPartner.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
             guard case .refused(let status, let reasons, let limit, let request) = output else { throw .unprintable }
             var headers: [IETF.RFC.`9110`.Field] = []
-            var text: [UInt8] = []
+            let text: [Byte]
             do {
                 if let limit { headers.append(.init(name: Amazon.SellingPartner.limit, value: try .init(limit.text))) }
                 if let request { headers.append(.init(name: Amazon.SellingPartner.request, value: try .init(request))) }
-                if !reasons.isEmpty { try Amazon.SellingPartner.Failure.Reasons.coder.serialize(.init(errors: reasons), into: &text) }
+                text = reasons.isEmpty ? [] : try Amazon.SellingPartner.Failure.Reasons.coder.serialize(.init(errors: reasons))
             } catch {
                 throw .unprintable
             }
             buffer.status = status
             for header in headers { buffer.headers.append(header) }
-            buffer.content = text.isEmpty ? nil : text.map(Byte.init(bitPattern:))
+            buffer.content = text.isEmpty ? nil : text
         }
 
         private static func limit(_ field: IETF.RFC.`9110`.Field.Value) -> Coder.Text<Decimal.Format128> {
