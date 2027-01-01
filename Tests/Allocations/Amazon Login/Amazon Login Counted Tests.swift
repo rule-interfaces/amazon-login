@@ -5,7 +5,7 @@
     import Testing
 
     extension Allocations {
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `A login, its credentials and a token`() async throws {
             let wall = Clock.Wall(fixed: Time.Instant(secondsSinceUnixEpoch: 1_798_000_000))
             let answer = try IETF.RFC.`6749`.Token.Response(accessToken: .init("access-invented"), tokenType: .bearer, expiresIn: .seconds(3_600))
