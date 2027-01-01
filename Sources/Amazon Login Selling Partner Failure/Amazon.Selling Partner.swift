@@ -2,6 +2,6 @@
     public import Amazon
 
     extension Amazon {
-        public enum SellingPartner {}
+        public enum `Selling Partner` {}
     }
 #endif

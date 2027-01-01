@@ -60,7 +60,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ### Amazon_Login_Selling_Partner_Failure
 
-- `Amazon.SellingPartner` (enum)
-- `Amazon.SellingPartner.Failure` (enum)
-- `Amazon.SellingPartner.Failure.Reason` (struct)
-- `Amazon.SellingPartner.Failure.Refusal` (struct)
+- `` Amazon.`Selling Partner` `` (enum)
+- `` Amazon.`Selling Partner`.Failure `` (enum)
+- `` Amazon.`Selling Partner`.Failure.Reason `` (struct)
+- `` Amazon.`Selling Partner`.Failure.Refusal `` (struct)

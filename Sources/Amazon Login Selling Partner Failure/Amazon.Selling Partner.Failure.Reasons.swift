@@ -4,7 +4,7 @@
     import JSON
     import JSON_Macros
 
-    extension Amazon.SellingPartner.Failure {
+    extension Amazon.`Selling Partner`.Failure {
         @Coded(keys: .snake, nulls: .omitted)
         struct Reasons: JSON.Coded, Hashable, Sendable {
             var errors: [Reason]?

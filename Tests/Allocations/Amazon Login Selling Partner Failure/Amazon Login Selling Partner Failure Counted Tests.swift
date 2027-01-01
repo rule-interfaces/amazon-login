@@ -11,17 +11,17 @@
             var refused = HTTP.Router.Response(status: .badRequest, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
             refused.headers.append(.init(name: .init(unchecked: "x-amzn-RateLimit-Limit"), value: .init(unchecked: "0.0167")))
             var first = refused
-            let failure = try Amazon.SellingPartner.Failure.refusal.parse(&first)
-            Self.record("Amazon.SellingPartner.Failure.Refusal.parse(_:)", expected: 3) {
+            let failure = try Amazon.`Selling Partner`.Failure.refusal.parse(&first)
+            Self.record("Amazon.`Selling Partner`.Failure.Refusal.parse(_:)", expected: 3) {
                 var response = refused
                 do throws(HTTP.Router.Error) {
-                    Benchmark.consume(try Amazon.SellingPartner.Failure.refusal.parse(&response))
+                    Benchmark.consume(try Amazon.`Selling Partner`.Failure.refusal.parse(&response))
                 } catch {}
             }
-            Self.record("Amazon.SellingPartner.Failure.Refusal.serialize(_:into:)", expected: 7) {
+            Self.record("Amazon.`Selling Partner`.Failure.Refusal.serialize(_:into:)", expected: 7) {
                 var response = HTTP.Router.Response(status: .ok)
                 do throws(HTTP.Router.Error) {
-                    try Amazon.SellingPartner.Failure.refusal.serialize(failure, into: &response)
+                    try Amazon.`Selling Partner`.Failure.refusal.serialize(failure, into: &response)
                     Benchmark.consume(response)
                 } catch {}
             }

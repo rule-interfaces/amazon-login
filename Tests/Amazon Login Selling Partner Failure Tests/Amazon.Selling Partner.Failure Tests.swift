@@ -3,9 +3,9 @@
     import Byte
     import Testing
 
-    @Suite struct `Amazon.SellingPartner.Failure Tests` {}
+    @Suite struct `Amazon.Selling Partner.Failure Tests` {}
 
-    extension `Amazon.SellingPartner.Failure Tests` {
+    extension `Amazon.Selling Partner.Failure Tests` {
         static let many = IETF.RFC.`9110`.Status(429)
 
         static func answer(_ body: String) -> HTTP.Router.Response {
@@ -18,7 +18,7 @@
         @Test
         func `a refusal gives Amazon's reasons, the limit of the call and the number of the request`() throws {
             var response = Self.answer(#"{"errors":[{"code":"QuotaExceeded","message":"You exceeded your quota.","details":""}]}"#)
-            let failure = try Amazon.SellingPartner.Failure.refusal.parse(&response)
+            let failure = try Amazon.`Selling Partner`.Failure.refusal.parse(&response)
             guard case .refused(let status, let reasons, let limit, let request) = failure else {
                 Issue.record("not refused")
                 return
@@ -35,17 +35,17 @@
         func `a refusal without the header or without JSON is still a refusal`() throws {
             var response = HTTP.Router.Response(status: .badGateway, headers: [], content: "Bad Gateway".utf8.map(Byte.init(bitPattern:)))
 
-            #expect(try Amazon.SellingPartner.Failure.refusal.parse(&response) == .refused(.badGateway, reasons: [], limit: nil, request: nil))
+            #expect(try Amazon.`Selling Partner`.Failure.refusal.parse(&response) == .refused(.badGateway, reasons: [], limit: nil, request: nil))
         }
 
         @Test
         func `a refusal is written as it is read`() throws {
             var response = Self.answer(#"{"errors":[{"code":"InvalidInput","message":"No order"}]}"#)
-            let failure = try Amazon.SellingPartner.Failure.refusal.parse(&response)
+            let failure = try Amazon.`Selling Partner`.Failure.refusal.parse(&response)
             var written = HTTP.Router.Response(status: .ok)
-            try Amazon.SellingPartner.Failure.refusal.serialize(failure, into: &written)
+            try Amazon.`Selling Partner`.Failure.refusal.serialize(failure, into: &written)
 
-            #expect(try Amazon.SellingPartner.Failure.refusal.parse(&written) == failure)
+            #expect(try Amazon.`Selling Partner`.Failure.refusal.parse(&written) == failure)
         }
     }
 #endif

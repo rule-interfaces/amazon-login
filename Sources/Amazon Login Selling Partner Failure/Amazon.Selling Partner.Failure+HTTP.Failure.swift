@@ -4,7 +4,7 @@
     public import HTTP_Router
     public import HTTP_Router_Interface
 
-    extension Amazon.SellingPartner.Failure: HTTP.Failure {
+    extension Amazon.`Selling Partner`.Failure: HTTP.Failure {
         public static var refusal: Refusal { Refusal() }
 
         public static func unreachable(_ error: any Swift.Error) -> Self { .unreachable }
